@@ -1,4 +1,3 @@
-
 :root {
   --bg:         #0a0a0a;
   --fg:         #e8e4de;
@@ -22,7 +21,7 @@
 
 /* ── RESET ── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: var(--bg); color: var(--fg); font-family: var(--sans); overflow-x: hidden; scroll-behavior: smooth; }
+html { background: transparent; color: var(--fg); font-family: var(--sans); overflow-x: hidden; scroll-behavior: smooth; }
 body { overflow-x: hidden; cursor: none; }
 a { text-decoration: none; color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -113,7 +112,6 @@ nav#nav {
   padding: 0 var(--pad);
   position: relative; overflow: hidden;
   text-align: left;
-  
 }
 #hero::before {
   content: '';
@@ -220,15 +218,13 @@ section {
   text-align: center;
 }
 
-/* ── GLOCK CANVAS ── */
 #glock-canvas {
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
 /* ── TIMELINE ── */
@@ -304,6 +300,17 @@ section {
   font-size: 13px; line-height: 1;
   color: var(--fg); font-weight: 400;
   padding-left: 100px;
+}
+
+.tl-descr {
+  font-family: "Roboto", sans-serif;
+  font-size: 15px; line-height: 1;
+  color: var(--fg); font-weight: 400;
+  font-size: clamp(36px, 6vw, 40px);
+  font-weight: 400;
+  text-align: center;
+  padding-left: 100px;
+  margin-bottom: 20px;
 }
 
 /* ── WORKS ── */
@@ -524,11 +531,60 @@ footer span {
   background-color: #111; /* Можно убрать или поменять под стиль сайта */
 }
 
-#glock-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh; /* Сам холст занимает ровно один экран */
-  pointer-events: none; /* Чтобы 3D-холст не мешал выделять текст или кликать по кнопкам, если они будут поверх */
+.blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.7s ease, filter 0.7s ease;
 }
+.blur-word.visible {
+  opacity: 1;
+  filter: blur(0);
+}
+.scroll-blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  will-change: opacity, filter;
+}
+
+.section-hd-about {
+  display: flex; justify-content: right; align-items: baseline;
+  margin-bottom: 56px;
+  text-align: right;
+  padding-right: 130px;
+}
+
+.section-about {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 400; line-height: 1;
+  text-align: right;
+}
+
+.text-about {
+  font-family: "Roboto", sans-serif;
+  font-size: clamp(32px, 2vw, 52px);
+  line-height: 1;
+  font-weight: 400;
+  padding-left: 1240px;
+}
+/* ── FLUID BG ── */
+#bg-glow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+
+/* ── прозрачность для fluid bg ── */
+body { background: transparent; }
+section { background: transparent; }
+footer  { background: transparent; }
+nav#nav { background: transparent; }
+#about-me { background: transparent; }
+#hero { background: transparent; }
+#timeline { background: transparent; }
+#works { background: transparent; }
